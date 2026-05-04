@@ -1,0 +1,439 @@
+\documentclass[11pt, a4paper]{article}
+
+% ---- Packages ----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[british]{babel}
+\usepackage[margin=2.2cm, top=3cm, bottom=2.5cm, headheight=55pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{amsmath, amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{parskip}
+\usepackage{lastpage}
+\usepackage{colortbl}
+
+% ---- Colours ----
+\definecolor{oclabblue}{HTML}{1E4E8C}
+\definecolor{oclabdark}{HTML}{0F3A6F}
+\definecolor{oclablight}{HTML}{E6EEF7}
+\definecolor{warningred}{HTML}{C0392B}
+\definecolor{cautionamber}{HTML}{D68910}
+\definecolor{notegreen}{HTML}{1E7E34}
+\definecolor{lightgrey}{HTML}{F2F2F2}
+
+% ---- Hyperref ----
+\hypersetup{
+    colorlinks=true,
+    linkcolor=oclabblue,
+    urlcolor=oclabblue,
+    citecolor=oclabblue,
+    pdftitle={FSO Testbed User Manual},
+    pdfauthor={Matthew Maccelari, Wits OCLab}
+}
+
+% ---- Section formatting ----
+\titleformat{\section}
+  {\color{oclabblue}\Large\bfseries}
+  {\thesection}{0.7em}{}
+  [{\vspace{4pt}\color{oclabblue}\hrule height 1pt}]
+
+\titleformat{\subsection}
+  {\color{oclabdark}\large\bfseries}
+  {\thesubsection}{0.7em}{}
+
+\titleformat{\subsubsection}
+  {\color{oclabdark}\normalsize\bfseries}
+  {\thesubsubsection}{0.7em}{}
+
+\titlespacing*{\section}{0pt}{18pt}{10pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+% ---- TOC ----
+\titlecontents{section}
+  [0pt]{\addvspace{6pt}\color{oclabblue}\bfseries}
+  {\makebox[1.8em][l]{\thecontentslabel}}
+  {}
+  {\titlerule*[0.6pc]{.}\contentspage}
+\titlecontents{subsection}
+  [2.5em]{\color{black}}
+  {\makebox[2.4em][l]{\thecontentslabel}}
+  {}
+  {\titlerule*[0.6pc]{.}\contentspage}
+
+% ---- Headers/footers ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\begin{minipage}{3cm}\includegraphics[width=6cm]{figures/eie-letterhead.png}\end{minipage}}
+\fancyhead[R]{\color{oclabblue}\small\bfseries FSO Demo User Manual\\\color{oclabdark}\small\normalfont Wits Optical Communication Laboratory}
+\fancyfoot[L]{\color{oclabdark}\small Document Rev.\ 1.0}
+\fancyfoot[C]{\color{oclabdark}\small \today}
+\fancyfoot[R]{\color{oclabdark}\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\headrule}{{\color{oclabblue}\hrule width\headwidth height 1pt}\vskip-1pt}
+\renewcommand{\footrule}{{\color{oclabblue}\hrule width\headwidth height 0.5pt}}
+
+% ---- Admonition boxes ----
+\newtcolorbox{warningbox}{enhanced, colback=warningred!5, colframe=warningred, boxrule=1pt, arc=2pt,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  attach boxed title to top left={yshift=-10pt, xshift=10pt},
+  boxed title style={colback=warningred, colframe=warningred, sharp corners, boxrule=0pt, left=6pt, right=6pt, top=2pt, bottom=2pt},
+  coltitle=white, fonttitle=\bfseries\small, title=\textbf{!}~WARNING}
+
+\newtcolorbox{cautionbox}{enhanced, colback=cautionamber!5, colframe=cautionamber, boxrule=1pt, arc=2pt,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  attach boxed title to top left={yshift=-10pt, xshift=10pt},
+  boxed title style={colback=cautionamber, colframe=cautionamber, sharp corners, boxrule=0pt, left=6pt, right=6pt, top=2pt, bottom=2pt},
+  coltitle=white, fonttitle=\bfseries\small, title=CAUTION}
+
+\newtcolorbox{notebox}{enhanced, colback=notegreen!5, colframe=notegreen, boxrule=1pt, arc=2pt,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  attach boxed title to top left={yshift=-10pt, xshift=10pt},
+  boxed title style={colback=notegreen, colframe=notegreen, sharp corners, boxrule=0pt, left=6pt, right=6pt, top=2pt, bottom=2pt},
+  coltitle=white, fonttitle=\bfseries\small, title=NOTE}
+
+\newtcolorbox{measurebox}[1]{enhanced, colback=oclablight, colframe=oclabblue, boxrule=0.8pt, arc=2pt,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  attach boxed title to top left={yshift=-10pt, xshift=10pt},
+  boxed title style={colback=oclabblue, colframe=oclabblue, sharp corners, boxrule=0pt, left=6pt, right=6pt, top=2pt, bottom=2pt},
+  coltitle=white, fonttitle=\bfseries\small, title=MEASUREMENT REQUIRED: #1}
+
+% ---- Caption styling ----
+\captionsetup{font=small, labelfont={bf, color=oclabblue}, labelsep=colon, format=plain, justification=centering}
+
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{6pt}
+
+% ---- SI units ----
+\sisetup{per-mode=symbol, range-phrase=--, range-units=single}
+
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+
+% ---- Shortcuts for header row styling ----
+\newcommand{\hdrow}{\rowcolor{oclabblue}}
+\newcommand{\hdcell}[1]{\textcolor{white}{\textbf{#1}}}
+
+\begin{document}
+
+% ===== COVER PAGE =====
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[oclabblue] (current page.north west) rectangle ([yshift=-3.5cm]current page.north east);
+\end{tikzpicture}
+
+\vspace*{0.2cm}
+\noindent
+\begin{center}
+  \begin{minipage}{0.42\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figures/oclab_logo.png}
+\end{minipage}\hfill%
+  \begin{minipage}{0.28\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figures/witslogo2015.jpg}
+\end{minipage}%
+\end{center}
+
+\hfill
+
+\begin{center}
+{\color{oclabblue}\rule{\textwidth}{1.5pt}}
+
+\vspace{0.5cm}
+{\fontsize{28}{34}\selectfont\bfseries\color{oclabdark}
+Free-Space Optical\\[4pt]
+Communication Demo}
+
+\vspace{0.3cm}
+{\Large\color{oclabblue} User Manual}
+
+\vspace{0.3cm}
+{\color{oclabblue}\rule{\textwidth}{1.5pt}}
+
+\vspace{1.5cm}
+
+\includegraphics[width=\textwidth]{figures/Demo Photo.jpg}
+
+
+\vfill
+
+{\color{oclabblue}\rule{\textwidth}{0.5pt}}
+
+\begin{minipage}{0.48\textwidth}
+\textbf{Prepared by:}\\
+Matthew Maccelari\\
+MSc Candidate, OCLab\\
+\texttt{2589802$@$students.wits.ac.za}
+\end{minipage}%
+\hfill
+\begin{minipage}{0.48\textwidth}
+\raggedleft
+\textbf{Supervisors:}\\
+Prof.\ Mitchell A.\ Cox\\
+Prof.\ Ling Cheng\\
+\textit{May 2026~--~Revision 1.0}
+\end{minipage}
+\end{center}
+\end{titlepage}
+
+% ===== FRONT MATTER =====
+\setcounter{page}{2}
+
+\section*{Document Revision History}
+\addcontentsline{toc}{section}{Document Revision History}
+
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.5cm} >{\centering\arraybackslash}p{3cm} X}
+\toprule
+\hdrow \hdcell{Revision} & \hdcell{Date} & \hdcell{Author} & \hdcell{Description} \\
+\midrule
+1.0 & April 2026 & M. Maccelari & Initial release \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.5cm}
+
+\tableofcontents
+
+\vspace{2.8cm}
+
+\section*{References and Related Documents}
+\vspace{0.1cm}
+\addcontentsline{toc}{section}{References and Related Documents}
+
+\begin{enumerate}[label={[\arabic*]}, leftmargin=*]
+\item M.\ R.\ Maccelari, \textit{FSO-Chapter-Demo}, GitHub, 2026.\\
+\url{https://github.com/maccelarimatt/FSO-Chapter-Demo}
+
+\end{enumerate}
+
+\newpage
+
+\section{Introduction}
+
+\subsection{Purpose of this Manual}
+
+This document describes the operation, maintenance, and demonstration use of the Wits OCLab Free-Space Optical (FSO) Communication Demonstrator. The demonstrator is intended for outreach engagements with high school learners, undergraduate students, and visitors to the Optical Communication Laboratory. It is designed as a portable, self-contained, battery-powered teaching artefact that requires no external computer or instrument to operate.
+
+\subsection{What this Demonstrator Does}
+
+The demonstrator transmits digital data across a short free-space optical link using two distinct optical channels: a visible-light channel using a 650\,nm semiconductor laser, and an infrared channel using a 940\,nm light-emitting diode. The same silicon photodetector hardware receives both channels. Users select the active channel via a front-panel button, transmit pre-loaded messages at chosen bit rates, and observe the received message and bit error rate on an integrated LCD display.
+
+The pedagogical goal is to make three abstract ideas concrete: that information can be encoded in modulated light, that the choice of light source and detector determines the achievable data rate, and that real-world communication links suffer measurable errors that engineers must account for. The two-channel design directly motivates the contrast between visible and invisible communication, while the bit rate options make the trade-off between transmission speed and reliability tangible.
+
+\section{Hardware Description}
+
+\subsection{System Architecture}
+
+The demonstrator implements a single-Arduino loopback FSO link. The same microcontroller drives the optical transmitter, samples the optical receiver, and updates the user interface. Transmitter and receiver are housed at opposite ends of a single optical tube which can vary in distance. A graphical representation of the microcontroller system architecture is shown in Figure~\ref{fig:arduino-arch}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/Demo Figure.png}
+\caption{Graphical Model of the Arduino Architecture Setup}
+\label{fig:arduino-arch}
+\end{figure}
+
+\subsection{Optical Components}
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{4cm} X}
+\toprule
+\hdrow \hdcell{Component} & \hdcell{Description} \\
+\midrule
+Visible-light emitter & SYD1230 650\,nm laser diode module, 5\,mW typical output, integrated current regulator \\
+Infrared emitter & 940\,nm IR LED, scavenged from kit IR remote control, peak forward current 50\,mA \\
+Visible-light detector & BPW34 silicon PIN photodiode, 400-1100\,nm response \\
+Infrared detector & BPW34 silicon PIN photodiode, identical part to visible detector \\
+\bottomrule
+\end{tabularx}
+
+A single detector type is used for both channels because the BPW34's spectral response covers both 650\,nm and 940\,nm. Two physical detectors are used to simplify mechanical alignment: one is co-axial with each emitter rather than relying on a single detector to receive both beams.
+
+\subsection{User Interface}
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.5cm} X}
+\toprule
+\hdrow \hdcell{Element} & \hdcell{Function} \\
+\midrule
+Button 1 & Toggle active channel between visible-light (VL) and infrared (IR) \\
+Button 2 & Recalibrate the active channel (re-measures detector dynamic range) \\
+Button 3 & Fast burst transmission of a longer test message at the channel's maximum bit rate \\
+Button 4 & Slow transmission of \texttt{HELLO WITS} at 50\,bps for visual demonstration \\
+LCD top line & Active channel name and bit error rate of last transmission \\
+LCD bottom line & Rolling 16-character window of received data \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Pin Assignments}
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2cm} >{\bfseries}p{4cm} X}
+\toprule
+\hdrow \hdcell{Pin} & \hdcell{Function} & \hdcell{Notes} \\
+\midrule
+A2 & Visible laser drive & Through 220\,\si{\ohm} series resistor \\
+D3 & IR LED drive & Through 220\,\si{\ohm} series resistor \\
+A0 & BPW34 (VL) analogue input & 10\,k\si{\ohm} load to ground, photodiode in photoconductive mode \\
+A1 & BPW34 (IR) analogue input & As A0 \\
+D4-D7 & Buttons 1-4 & Active-low with internal pull-ups \\
+A4, A5 & I\textsuperscript{2}C SDA/SCL & 1602 LCD with PCF8574 backpack at address 0x27 \\
+D13 & Status LED & Onboard \\
+\bottomrule
+\end{tabularx}
+
+\begin{notebox}
+The visible laser is wired to A2 rather than D9 as pin D9 was damaged during initial assembly. Analogue pins on the Arduino Uno are functionally identical to digital pins when configured as outputs.
+\end{notebox}
+
+\section{Quick Start}
+
+\begin{enumerate}
+  \item Connect the Tx and Rx demo boxes together via the alignment brackets provided with the kit (not required for demonstration, but makes laser alignment much easier).
+  \item Connect the cables between the Tx and Rx boxes by colour, i.e. connect the Tx black wire to the Rx black wire, the Tx orange wire to the Rx orange wire etc. There should be 6 wires connected in total.
+  \item Connect the supplied USB power bank to the Arduino USB port in the Tx box. The system will boot within two seconds which is indicated by the LCD screen lighting up.
+  \item Wait for the LCD to display \texttt{Wits OCLab FSO} and then \texttt{Calibrating...}. Calibration takes approximately three seconds and runs automatically on both channels.
+  \item Once the LCD shows \texttt{VL  BER:--.- \%} and a blank lower line, the demo is ready.
+  \item Press Button 1 to switch between the IR and VL channels. The top line will update to \texttt{IR  BER:--.- \%} or \texttt{VL  BER:--.- \%} respectively.
+  \item From this point you may press Button 4 (slow send) or Button 3 (fast send) to show off the system. Show off the demo however you may like.
+  \item If the system becomes unreliable press button 2 to recalibrate the selected sensor, the threshold value should read > 5 for ideal communication. 
+\end{enumerate}
+
+\section{Operation}
+
+\subsection{Power-On and Calibration}
+
+On power-up, the system displays a brief banner and then automatically calibrates both optical channels. Calibration consists of modulating each emitter at the channel's nominal bit rate while sampling the corresponding detector, then computing the dynamic range (delta) between modulated-on and modulated-off states. The detection threshold is placed at the midpoint of this range.
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3cm} >{\centering\arraybackslash}p{3cm} >{\centering\arraybackslash}p{3cm} X}
+\toprule
+\hdrow \hdcell{Channel} & \hdcell{Typical Delta} & \hdcell{Acceptable Min} & \hdcell{Action if Below Min} \\
+\midrule
+Visible (VL) & 5 & 3 & Recalibrate; if persistent, see Troubleshooting \\
+Infrared (IR) & 12 & 6 & Recalibrate; if persistent, see Troubleshooting \\
+\bottomrule
+\end{tabularx}
+
+If calibration fails (delta below the acceptable minimum), the system will display an error message on the LCD lower line and refuse to transmit until recalibration succeeds.
+
+\subsection{Channel Selection}
+
+Press Button 1 to toggle between the visible and infrared channels. The top line of the LCD updates immediately to reflect the active channel. The previous bit error rate is cleared.
+
+Channel selection does not retransmit any prior message. To compare channels, transmit a message on one channel, switch, then transmit again.
+
+\subsection{Recalibration}
+
+Press Button 2 to force a recalibration of the active channel only. The LCD will briefly display \texttt{Calibrating...} followed by the new delta value, then return to the normal display.
+
+Recalibration is recommended:
+\begin{itemize}
+  \item After moving the demonstrator to a new lighting environment.
+  \item If transmissions begin showing elevated bit error rates without obvious cause.
+  \item As a teaching exercise to illustrate the concept of receiver calibration.
+\end{itemize}
+
+\subsection{Transmission}
+\subsubsection{Slow Transmission (Button 4)}
+
+Slow transmission sends \texttt{HELLO WITS} at approximately 50\,bps. Each character takes roughly 200\,ms to transmit. The slow rate is deliberately visible: on the visible channel, the laser blinking is observable to the unaided eye, and each character appears on the LCD as it is decoded.
+
+\subsubsection{Fast Transmission (Button 3)}
+
+Fast transmission sends a longer test message at the channel's maximum reliable bit rate. The transmission completes in under one second for both channels. The bit error rate is displayed on the top line after completion.
+
+\subsection{Bit Error Rate Display}
+
+The top line of the LCD displays the bit error rate of the most recent transmission as a percentage. BER is computed at bit-level by XOR-ing transmitted and received bytes and counting the resulting set bits. Any rate above 10\% is a very high loss of data.
+
+% ===== SECTION 6: DEMO SCRIPT =====
+\section{Demonstration for Outreach}
+\subsection{Talking Points}
+Different demonstrations will need to be done for different audiences which is at the operators decretion. A general list of different points to mention are as follows:
+
+\begin{itemize}
+  \item \textbf{Slow visible transmission:} Run \texttt{HELLO WITS} at 50\,bps so learners can see the laser blinking and watch each character appear on the LCD in real time. Reinforces the idea that letters are encoded in light.
+  
+  \item \textbf{Block the beam mid-transmission:} Place a hand or piece of paper across the optical path during a slow send. The transmission visibly fails, the LCD stops updating, and the BER spikes. Demonstrates that the channel is genuinely a beam of light and not a hidden wire.
+  
+  \item \textbf{Speed contrast:} Run the fast send immediately after the slow one. Highlight the bit rate difference and the BER reading on the LCD. Engineers trade speed for reliability.
+  
+  \item \textbf{Channel switch to IR:} After running both speeds on the visible channel, switch to IR. Repeat the slow demonstration. The LCD updates as before but no light is visible from the tube. Demonstrates that other wavelengths carry data just as well.
+  
+  \item \textbf{Phone camera reveal:} Hand a learner a smartphone with the camera open and ask them to look at the IR emitter through the camera while a transmission runs. Most phone cameras (especially front-facing) show the 940\,nm IR emission as a faint white or violet flicker. Demonstrates that ``invisible'' light is just light outside the human eye's range, not magic.
+  
+  \item \textbf{Recalibration as a teaching moment:} Press the recalibrate button and explain what is happening: the receiver measures how dark and bright the channel is right now and decides where to set its threshold. Connects to the broader idea that real receivers must adapt to their environment.
+  
+  \item \textbf{Bridge to research:} Conclude by noting that the laboratory's research uses the same principle but with much faster lasers, better receivers, and longer distances, working with industry partners on the actual TVWS-over-FSO link.
+\end{itemize}
+
+\subsection{Q\&A Anchor Points}
+
+Common questions and prepared answers:
+
+\begin{itemize}
+  \item \textit{``What if a bird flies through the beam?''} ``Excellent question. Real FSO links lose signal momentarily; the system has to detect this and re-send the data. That's part of what we research.''
+  \item \textit{``Why not just use Wi-Fi?''} ``Wi-Fi works, but radio frequencies are heavily regulated and crowded. Light has thousands of times more available bandwidth, and you don't need a licence to use it.''
+  \item \textit{``Can you do this at night?''} ``Better at night, in fact. Sunlight contains a lot of infrared and acts as noise on the receiver.''
+  \item \textit{``Is the laser dangerous?''} ``This one is low wattage which is safer, however it is best not to look directly into it. Real research lasers are more powerful and we wear safety glasses when working with them.''
+\end{itemize}
+
+% ===== SECTION 7: TROUBLESHOOTING =====
+\section{Troubleshooting}\label{sec:troubleshooting}
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{4cm} >{\bfseries}p{4cm} X}
+\toprule
+\hdrow \hdcell{Symptom} & \hdcell{Likely Cause} & \hdcell{Action} \\
+\midrule
+LCD shows nothing on power-on & USB power bank discharged or LCD I\textsuperscript{2}C address mismatch & Charge or replace power bank. If issue persists, return to OCLab. \\
+Calibration error message on boot & Optical alignment compromised or detector occluded & Confirm tube end-caps are seated. Recalibrate by power-cycling. \\
+BER persistently above 5\% on slow send & Optical alignment drift or excessive ambient light & Recalibrate (Button 2). Move to a less brightly-lit area. \\
+No response to button presses & Loose internal wiring after transport & Return to OCLab for inspection. Do not attempt field repair. \\
+Visible laser flickering when stationary & Power bank delivering insufficient current & Replace with a higher-current power bank (\(\geq\)1\,A output). \\
+IR channel reports zero BER but no message decoded & IR LED damaged or disconnected & Return to OCLab. \\
+\bottomrule
+\end{tabularx}
+
+% ===== SECTION 8: SPECIFICATIONS =====
+\section{Specifications}
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{6cm} X}
+\toprule
+\hdrow \hdcell{Parameter} & \hdcell{Value} \\
+\midrule
+VL channel bit rate (slow) & 50\,bps \\
+VL channel bit rate (fast) & 250\,kbps \\
+Infrared channel bit rate (slow) & 50\,bps \\
+Infrared channel bit rate (fast) & 2\,kbps \\
+Visible wavelength & 650\,nm nominal \\
+Infrared wavelength & 940\,nm nominal \\
+Optical link length & Rails: 50 and 75 mm \\
+Visible optical power & 5\,mW typical (Class 3R) \\
+Microcontroller & Arduino Uno R3 Clone (ATmega328P, 16\,MHz) \\
+Display & 1602 LCD with PCF8574 I\textsuperscript{2}C backpack \\
+Enclosure dimensions & 88 x 45 x 73 mm for Tx box, 92 x 45 x 73 mm for Rx box\\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.3cm}
+\begin{center}
+\includegraphics[page=1,width=\textwidth,height=1.5\textheight,keepaspectratio]{figures/FSO Demo Schematic.pdf}
+\captionof{figure}{FSO demo schematic.}
+\end{center}
+
+\end{document}
