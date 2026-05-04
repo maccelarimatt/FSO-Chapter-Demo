@@ -1,4 +1,4 @@
-# FSO Chapter Demo
+# Free-Space Optical Communication Demo
 
 **Wits OCLab Free-Space Optical Communication Demonstration**
 
