@@ -1,6 +1,6 @@
 # FSO Chapter Demo
 
-**Wits OCLab Free-Space Optical Communication Demonstrator**
+**Wits OCLab Free-Space Optical Communication Demonstration**
 
 A portable, battery-powered, single-Arduino demonstrator that transmits digital data across a short free-space optical link using two distinct optical channels: a 650 nm visible laser and a 940 nm infrared LED. Designed for outreach with high school learners, undergraduate students, and laboratory visitors.
 
